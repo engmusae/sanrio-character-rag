@@ -1,0 +1,24 @@
+
+# 환경 변수 및 비밀 정보
+.env
+.env.*
+
+# 단, 예시 환경 변수 파일은 Git에 포함
+!.env.example
+
+# Python 가상환경
+.venv/
+venv/
+
+# Python 캐시
+__pycache__/
+*.py[cod]
+
+# 벡터 데이터베이스
+vector_db/
+vector_db_backup/
+vector_db_backup_safe/
+vector_db_failed_20261023/
+
+# 기타
+.DS_Store

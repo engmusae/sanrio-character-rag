@@ -1,0 +1,193 @@
+@import url('https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css');
+@import url('https://fonts.googleapis.com/css2?family=Jua&display=swap');
+
+:root{
+  --pink:#ff7eb6; --pink-d:#e6529a; --pink-l:#ffe0ee;
+  --cream:#fff8f1; --mint:#d8f5ea; --lav:#ece4ff; --butter:#fff1b8; --sky:#d9f1ff;
+  --ink:#4b3a48; --muted:#9a8795;
+}
+
+/* ---------- 기본 ---------- */
+.stApp{
+  background:
+    radial-gradient(circle at 8% 4%, #ffe4f0 0, transparent 28%),
+    radial-gradient(circle at 96% 12%, #e3f4ff 0, transparent 26%),
+    radial-gradient(circle at 80% 96%, #fff1b8 0, transparent 22%),
+    var(--cream);
+  font-family:'Pretendard','Malgun Gothic',sans-serif;
+  color:var(--ink);
+}
+.block-container{max-width:1080px; padding-top:2.2rem; padding-bottom:4rem;}
+footer{visibility:hidden;}
+.stMarkdown, .stCaption, label, p{color:var(--ink);}
+.stCaption, [data-testid="stCaptionContainer"]{color:var(--muted) !important;}
+
+/* ---------- 히어로 ---------- */
+.hero{
+  position:relative; overflow:hidden;
+  background:linear-gradient(135deg,#ffd6e8 0%,#ffe9c9 52%,#d9f1ff 100%);
+  border-radius:32px; padding:26px 32px; margin-bottom:14px;
+  box-shadow:0 8px 0 #ffd0e5;
+}
+.hero-badge{
+  display:inline-block; background:#fff; color:var(--pink-d);
+  border-radius:999px; padding:4px 14px; font-size:.82rem; font-weight:800;
+  letter-spacing:.02em;
+}
+.hero-title{
+  font-family:'Jua','Pretendard',sans-serif; font-size:2.5rem;
+  color:var(--pink-d); margin:.35rem 0 .1rem; line-height:1.15;
+}
+.hero-sub{color:#7a6477; font-size:1rem;}
+.hero-deco{position:absolute; right:22px; top:10px; font-size:3.2rem; opacity:.55; letter-spacing:.2rem;}
+.section-title{
+  font-family:'Jua','Pretendard',sans-serif; font-size:1.45rem;
+  color:var(--pink-d); margin:1.1rem 0 .4rem;
+}
+
+/* ---------- 탭 ---------- */
+.stTabs [data-baseweb="tab-list"]{gap:10px; border-bottom:none;}
+.stTabs [data-baseweb="tab-highlight"], .stTabs [data-baseweb="tab-border"]{display:none;}
+.stTabs [data-baseweb="tab"]{
+  background:#fff; border:2px solid var(--pink-l); border-radius:999px;
+  padding:8px 20px; font-weight:800; color:var(--pink-d); height:auto;
+}
+.stTabs [aria-selected="true"]{
+  background:linear-gradient(135deg,#ff8fc0,#ff6aa8) !important;
+  color:#fff !important; border-color:transparent !important;
+}
+.stTabs [aria-selected="true"] p{color:#fff !important;}
+
+/* ---------- 버튼 ---------- */
+.stButton>button{
+  border-radius:999px; border:2px solid var(--pink-l); background:#fff;
+  color:var(--pink-d); font-weight:800; padding:.4rem 1rem;
+  box-shadow:0 3px 0 var(--pink-l); transition:all .15s ease;
+}
+.stButton>button p{color:inherit; font-weight:inherit;}
+.stButton>button:hover{
+  transform:translateY(-2px); border-color:var(--pink); color:var(--pink-d);
+  box-shadow:0 5px 0 var(--pink-l);
+}
+.stButton>button:active{transform:translateY(1px); box-shadow:0 1px 0 var(--pink-l);}
+.stButton>button[kind="primary"], .stButton>button[data-testid="stBaseButton-primary"]{
+  background:linear-gradient(135deg,#ff8fc0,#ff6aa8); color:#fff; border:none;
+  box-shadow:0 4px 0 #e6529a;
+}
+.stButton>button[kind="primary"]:hover, .stButton>button[data-testid="stBaseButton-primary"]:hover{
+  color:#fff; box-shadow:0 6px 0 #e6529a;
+}
+.stButton>button:disabled{opacity:.45; transform:none;}
+
+/* ---------- 입력창 ---------- */
+div[data-baseweb="input"], div[data-baseweb="base-input"]{
+  border-radius:999px !important; background:#fff !important;
+}
+div[data-baseweb="input"]{border:2px solid var(--pink-l) !important;}
+div[data-baseweb="input"] input{background:transparent !important; color:var(--ink);}
+[data-testid="stNumberInput"] div[data-baseweb="input"]{border-radius:18px !important;}
+
+/* ---------- 갤러리 카드 (st.container(key="card_*")) ---------- */
+div[class*="st-key-card_"], div[class*="st-key-report"]{
+  background:#fff; border:2px solid var(--pink-l); border-radius:26px;
+  padding:14px 14px 12px; box-shadow:0 6px 0 var(--pink-l);
+  transition:transform .18s ease, box-shadow .18s ease;
+}
+div[class*="st-key-card_"]:hover{
+  transform:translateY(-5px) rotate(-.6deg); box-shadow:0 11px 0 #ffcfe3;
+}
+div[class*="st-key-report"]{padding:18px 22px;}
+.cc-thumb{
+  height:150px; border-radius:20px; display:flex; align-items:center; justify-content:center;
+  overflow:hidden; margin-bottom:8px;
+}
+.cc-thumb.p0{background:linear-gradient(135deg,#ffe4f0,#fff1b8);}
+.cc-thumb.p1{background:linear-gradient(135deg,#d9f1ff,#ece4ff);}
+.cc-thumb.p2{background:linear-gradient(135deg,#d8f5ea,#fff1b8);}
+.cc-thumb.p3{background:linear-gradient(135deg,#ece4ff,#ffe4f0);}
+.cc-thumb img{max-width:86%; max-height:86%; object-fit:contain; transition:transform .2s ease;}
+div[class*="st-key-card_"]:hover .cc-thumb img{transform:scale(1.08) rotate(3deg);}
+.noimg{font-size:3rem;}
+.cc-name{
+  font-family:'Jua','Pretendard',sans-serif; font-size:1.25rem; color:var(--ink);
+  text-align:center; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+}
+.cc-sub{text-align:center; color:var(--muted); font-size:.82rem; margin-bottom:6px;}
+
+/* ---------- 상세 / 오늘의 픽 카드 ---------- */
+.dcard{
+  display:flex; gap:28px; align-items:center; flex-wrap:wrap;
+  background:#fff; border:2px solid var(--pink-l); border-radius:32px;
+  padding:24px 28px; box-shadow:0 8px 0 var(--pink-l); margin:8px 0 14px;
+}
+.dcard-img{
+  flex:0 0 190px; height:190px; border-radius:28px;
+  display:flex; align-items:center; justify-content:center;
+  background:linear-gradient(135deg,#ffe4f0,#fff1b8);
+}
+.dcard-img img{max-width:88%; max-height:88%; object-fit:contain;}
+.dcard-info{flex:1 1 260px; min-width:0;}
+.dname{
+  font-family:'Jua','Pretendard',sans-serif; font-size:2.3rem; line-height:1.15;
+  color:var(--pink-d);
+}
+.chip{
+  display:inline-block; background:var(--butter); color:#8a6a00; border-radius:999px;
+  padding:4px 12px; font-size:.84rem; font-weight:800; margin:6px 6px 6px 0;
+}
+.chip.pink{background:var(--pink-l); color:var(--pink-d);}
+.ddesc{margin:.3rem 0 .6rem; line-height:1.75;}
+.trait{
+  background:var(--lav); border-radius:18px; padding:12px 16px; line-height:1.7;
+  margin:.4rem 0 .8rem;
+}
+a.pill-link{
+  display:inline-block; background:var(--mint); color:#2f7a63 !important;
+  border-radius:999px; padding:5px 14px; font-weight:800; font-size:.88rem;
+  text-decoration:none !important;
+}
+a.pill-link:hover{filter:brightness(.95);}
+
+/* ---------- 소울메이트 배너 ---------- */
+.match-banner{
+  background:linear-gradient(135deg,#ffd6e8,#ece4ff); border-radius:24px;
+  padding:16px 22px; font-size:1.15rem; font-weight:800; color:var(--pink-d);
+  margin:10px 0 6px; text-align:center;
+}
+
+/* ---------- 채팅 ---------- */
+[data-testid="stChatMessage"]{
+  background:#fff; border:2px solid #ffeaf3; border-radius:22px; padding:.8rem 1rem;
+}
+[data-testid="stChatInput"]{border-radius:999px;}
+[data-testid="stChatInput"] > div{border-radius:999px; border:2px solid var(--pink-l);}
+
+/* ---------- 기타 ---------- */
+[data-testid="stExpander"]{
+  border:2px solid #ffeaf3 !important; border-radius:18px !important; background:#fff;
+}
+.page-indicator{text-align:center; font-weight:800; color:var(--pink-d); padding-top:.45rem;}
+
+@media (max-width:640px){
+  .hero-title{font-size:1.9rem;} .hero-deco{display:none;}
+  .dcard{padding:18px;} .dcard-img{flex-basis:100%; height:170px;}
+}
+
+/* ---------- 사이드바 / 메트릭 ---------- */
+[data-testid="stSidebar"]{background:#fff0f6;}
+[data-testid="stMetric"]{
+  background:#fff; border:2px solid var(--pink-l); border-radius:18px; padding:10px 14px;
+}
+
+/* ---------- 사실 판정기 ---------- */
+.verdict{
+  display:flex; gap:16px; align-items:center; border-radius:26px;
+  padding:16px 24px; margin:12px 0 8px; box-shadow:0 6px 0 rgba(0,0,0,.06);
+}
+.verdict-icon{font-size:2.4rem;}
+.verdict-label{font-family:'Jua','Pretendard',sans-serif; font-size:1.5rem;}
+.verdict-claim{font-weight:600; font-size:.95rem; opacity:.85;}
+.v-true{background:#d8f5ea; color:#2f7a63;}
+.v-false{background:#ffe0ee; color:#c0306e;}
+.v-part{background:#fff1b8; color:#8a6a00;}
+.v-unk{background:#ece4ff; color:#6a4fb3;}
